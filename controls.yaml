@@ -1,0 +1,137 @@
+# One set of controls, mapped to every framework. `govkit controls` runs each automated control's tests and writes
+# evidence/controls-report.md. Annexure C (the control matrix) is generated from this file.
+# refs: keys from references.yaml.
+
+controls:
+  - id: DP-01
+    title: Card numbers never reach an AI service
+    objective: Requests containing a payment card number are refused before they leave; card numbers the model produces are redacted.
+    implemented_by: gateway (detect.py card check, policy.yaml card_number=block, response redaction)
+    tests:
+      - tests/test_detect.py::test_luhn_and_card_numbers
+      - tests/test_detect.py::test_sa_id_numbers_are_told_apart_from_cards
+      - tests/test_gateway.py::test_blocks_card_numbers_and_says_why
+      - tests/test_gateway.py::test_masks_before_sending_and_restores_in_reply
+    evidence: Control test report; gateway audit log (blocked requests by class)
+    refs: [R-PCI-3, R-PCI-4.2, R-PCI-12.10.7, R-POPIA-19, R-ISO-8.12, R-SOC2-CC6.7]
+
+  - id: DP-02
+    title: Identifiers are masked before AI processing
+    objective: SA ID numbers, emails, phone numbers and IBANs are replaced with tokens before a prompt leaves, and restored in the reply.
+    implemented_by: gateway (policy.yaml mask actions, Vault)
+    tests:
+      - tests/test_detect.py::test_contact_details_iban_and_secrets
+      - tests/test_detect.py::test_policy_masks_reversibly_and_blocks_protected_classes
+      - tests/test_gateway.py::test_tool_results_and_system_prompt_are_scanned
+      - tests/test_gateway.py::test_scan_endpoint_for_no_code_tools
+    evidence: Control test report; detector evaluation (eval/results/detectors.md)
+    refs: [R-POPIA-10, R-POPIA-19, R-GDPR-25, R-GDPR-32, R-ISO-8.11, R-SOC2-CC6.7]
+
+  - id: DP-03
+    title: Health information only for approved, unexpired use cases
+    objective: Special personal information is blocked unless the request names a use case with an owner, a PIIA reference and a future expiry date.
+    implemented_by: gateway (policy.yaml health=block; use_cases)
+    tests:
+      - tests/test_detect.py::test_health_information
+      - tests/test_detect.py::test_use_case_approval_and_expiry
+      - tests/test_gateway.py::test_health_needs_an_approved_use_case
+      - tests/test_policy_file.py::test_every_exception_has_an_owner_an_impact_assessment_and_an_expiry
+    evidence: Control test report; PIIA register
+    refs: [R-POPIA-26, R-POPIA-27, R-POPIA-32, R-GDPR-9, R-HIPAA-312, R-ISO-5.34]
+
+  - id: DP-04
+    title: Credentials never go into prompts
+    objective: API keys, tokens and private keys are blocked in requests and redacted in responses.
+    implemented_by: gateway (policy.yaml secret=block)
+    tests:
+      - tests/test_detect.py::test_contact_details_iban_and_secrets
+      - tests/test_policy_file.py::test_no_exception_unlocks_card_numbers_or_secrets
+    evidence: Control test report
+    refs: [R-ISO-8.5, R-ISO-8.12, R-SOC2-CC6.1, R-OWASP-LLM]
+
+  - id: DP-05
+    title: Content that can't be scanned is refused unless approved
+    objective: Images, PDFs and streaming requests can't be checked, so they're blocked unless a use case allows them; nothing passes unscanned by default.
+    implemented_by: gateway (unscannable_content=block; streaming refused)
+    tests:
+      - tests/test_gateway.py::test_images_are_blocked_unless_approved
+      - tests/test_gateway.py::test_streaming_is_refused_rather_than_passed_unscanned
+    evidence: Control test report
+    refs: [R-POPIA-19, R-ISO-8.12, R-SOC2-CC6.7]
+
+  - id: AC-01
+    title: Provider API keys held only by the gateway
+    objective: Staff and automations authenticate with gateway tokens; the real key never sits on laptops, in code or in no-code tools.
+    implemented_by: gateway (GOVKIT_CLIENT_TOKENS)
+    tests:
+      - tests/test_gateway.py::test_gateway_tokens_keep_the_real_key_off_staff_machines
+    evidence: Control test report; gateway configuration
+    refs: [R-ISO-8.5, R-SOC2-CC6.1, R-HIPAA-312]
+
+  - id: LG-01
+    title: Tamper-evident audit log without sensitive values
+    objective: Every gateway decision is logged with counts and classes only; the hash chain shows any edit, deletion or reordering.
+    implemented_by: audit.py; govkit verify-audit
+    tests:
+      - tests/test_gateway.py::test_audit_log_has_no_values_and_detects_tampering
+    evidence: Monthly `govkit verify-audit` output; log retained 12 months (3 immediately available)
+    refs: [R-ISO-8.15, R-SOC2-CC7.2, R-PCI-10, R-HIPAA-312, R-GDPR-30]
+
+  - id: GV-01
+    title: Protection can't be loosened without approval
+    objective: Card numbers, secrets and health information must default to block; no exception may allow card numbers or secrets; every class has an explicit action.
+    implemented_by: tests/test_policy_file.py, run in CI on every change to policy.yaml
+    tests:
+      - tests/test_policy_file.py::test_protected_classes_stay_blocked_by_default
+      - tests/test_policy_file.py::test_every_class_has_an_explicit_action
+      - tests/test_policy_file.py::test_no_exception_unlocks_card_numbers_or_secrets
+    evidence: CI history; control test report
+    refs: [R-ISO-8.32, R-SOC2-CC8.1, R-POPIA-REG-4]
+
+  - id: GV-02
+    title: Impact assessment before new AI use of personal information
+    objective: A PIIA (module 06) is completed and signed off before go-live, and reviewed at least every 12 months.
+    implemented_by: procedure (module 06); policy.yaml use cases carry the PIIA reference
+    tests: []
+    evidence: PIIA register; signed PIIAs
+    refs: [R-POPIA-REG-4, R-GDPR-35, R-ISO-42001, R-NIST-RMF]
+
+  - id: GV-03
+    title: AI register and accountable owners
+    objective: Every AI system and AI-enabled automation is registered with an owner, purpose, data classes and provider.
+    implemented_by: procedure (module 05, A3 and B1)
+    tests: []
+    evidence: AI register (reviewed quarterly)
+    refs: [R-POPIA-17, R-ISO-5.9, R-GDPR-30, R-ISO-42001]
+
+  - id: GV-04
+    title: Human review of AI output that affects people
+    objective: No decision with legal or substantial effect is based solely on AI; output to patients, clients, money or medical records is reviewed by a person.
+    implemented_by: procedure (modules 03 and 04); design reviews
+    tests: []
+    evidence: List of AI-assisted decisions with their review step
+    refs: [R-POPIA-71, R-GDPR-22, R-OWASP-LLM, R-ISO-42001]
+
+  - id: SP-01
+    title: AI providers under contract, transfers safeguarded
+    objective: Every AI provider and no-code platform handling personal information has a written operator/processor/business associate agreement and a transfer basis.
+    implemented_by: procedure (module 05, section E)
+    tests: []
+    evidence: Signed agreements; PIIA section 6
+    refs: [R-POPIA-21, R-POPIA-72, R-GDPR-28, R-GDPR-44, R-HIPAA-504, R-ISO-5.19, R-SOC2-CC9.2]
+
+  - id: IR-01
+    title: Incident response for AI and no-code data leaks
+    objective: Leaks are contained, assessed and notified on time (POPIA eServices portal, GDPR 72 hours where feasible, HIPAA within 60 days, PCI 12.10.7), and learned from.
+    implemented_by: procedure (modules 07 and 08); tabletop exercise every 6 months
+    tests: []
+    evidence: Exercise records; incident and post-incident reports
+    refs: [R-POPIA-22, R-IR-PORTAL, R-GDPR-33, R-GDPR-34, R-HIPAA-404, R-HIPAA-410, R-PCI-12.10.1, R-PCI-12.10.7, R-ISO-5.24, R-SOC2-CC7.3]
+
+  - id: TR-01
+    title: Safe-AI training and rules for builders
+    objective: Everyone completes modules 03 and 09; builders also 04; coding agents follow AGENTS.md and can't read secrets.
+    implemented_by: training pack; templates/AGENTS.md
+    tests: []
+    evidence: Training records; repository AGENTS.md files
+    refs: [R-ISO-6.3, R-HIPAA-308, R-ISO-8.28, R-EU-AI-ACT]

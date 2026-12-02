@@ -1,0 +1,34 @@
+# What the gateway does with each kind of sensitive data before a prompt reaches an AI model.
+# block = the request is refused with a reason; mask = replaced by a token ([EMAIL_1]) and restored in the reply;
+# allow = passed through (still counted in the audit log).
+#
+# Changing this file is a governance decision: it is reviewed like code, and the control tests in controls.yaml
+# fail if a protected class is loosened without an approved use case.
+
+default_actions:
+  card_number: block    # PCI DSS: card numbers never go to an AI service
+  secret: block         # credentials never belong in a prompt
+  health: block         # POPIA s 26 special personal information; allowed only for an approved use case (below)
+  sa_id_number: mask    # POPIA unique identifier
+  iban: mask
+  email: mask
+  phone: mask
+
+# Images, PDFs and other binary content can't be scanned by this gateway: refuse them unless a use case allows it.
+unscannable_content: block
+
+# Approved exceptions. Each needs an owner, a Personal Information Impact Assessment reference and an expiry date;
+# the gateway ignores an expired approval.
+use_cases:
+  clinical-coding:
+    description: Suggest ICD-10 codes from de-identified clinical notes for the billing team
+    approved_by: Information Officer
+    piia: PIIA-2026-003
+    expires: 2027-06-30
+    allow: [health]
+  invoice-reading:
+    description: Read supplier invoices (PDF/images) for accounts payable; no patient data
+    approved_by: Information Officer
+    piia: PIIA-2026-004
+    expires: 2027-06-30
+    allow_unscannable: true

@@ -1,0 +1,105 @@
+# Every reference the training pack cites. Modules use the key in square brackets, e.g. [R-POPIA-22].
+# Built from research/verified-facts.md (checked 2026-12-02). confidence: high = read in the primary text;
+# medium = secondary source, or a paywalled standard checked against a secondary list.
+# A test fails if any module cites a key that isn't here (tests/test_docs.py).
+
+_sources:
+  popia: &popia https://www.gov.za/sites/default/files/gcis_document/201409/3706726-11act4of2013protectionofpersonalinforcorrect.pdf
+  popia_regs: &popia_regs https://www.gov.za/sites/default/files/gcis_document/202504/52523gon6126.pdf
+  gdpr: &gdpr https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  hipaa: &hipaa https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164
+  pci: &pci https://www.pcisecuritystandards.org/document_library/
+  iso27001: &iso27001 https://www.iso.org/standard/27001
+  soc2: &soc2 https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022
+
+references:
+  # POPIA (Act 4 of 2013), official Government Gazette text
+  R-POPIA-1:  {cite: "POPIA s 1: definitions (personal information includes juristic persons; unique identifier; operator; responsible party; child = under 18)", url: *popia, confidence: high}
+  R-POPIA-4:  {cite: "POPIA s 4: the eight conditions for lawful processing", url: *popia, confidence: high}
+  R-POPIA-10: {cite: "POPIA s 10: minimality", url: *popia, confidence: high}
+  R-POPIA-11: {cite: "POPIA s 11: consent, justification and objection (six lawful grounds)", url: *popia, confidence: high}
+  R-POPIA-14: {cite: "POPIA s 14: retention and restriction of records", url: *popia, confidence: high}
+  R-POPIA-17: {cite: "POPIA s 17: documentation of processing operations (with PAIA ss 14/51)", url: *popia, confidence: high}
+  R-POPIA-18: {cite: "POPIA s 18: notification to data subject when collecting", url: *popia, confidence: high}
+  R-POPIA-19: {cite: "POPIA s 19: security measures on integrity and confidentiality", url: *popia, confidence: high}
+  R-POPIA-21: {cite: "POPIA s 21: written contract with operators; operator notifies immediately", url: *popia, confidence: high}
+  R-POPIA-22: {cite: "POPIA s 22: notification of security compromises", url: *popia, confidence: high}
+  R-POPIA-23: {cite: "POPIA s 23: access to personal information", url: *popia, confidence: high}
+  R-POPIA-26: {cite: "POPIA s 26: special personal information (religion/philosophy, race, trade union, politics, health, sex life, biometrics, criminal behaviour)", url: *popia, confidence: high}
+  R-POPIA-27: {cite: "POPIA s 27: general authorisation for special personal information", url: *popia, confidence: high}
+  R-POPIA-32: {cite: "POPIA s 32: authorisation concerning health or sex life", url: *popia, confidence: high}
+  R-POPIA-34: {cite: "POPIA ss 34-35: personal information of children (prior consent of a competent person)", url: *popia, confidence: high}
+  R-POPIA-55: {cite: "POPIA ss 55-56: Information Officer duties (registration before taking up duties) and deputies", url: *popia, confidence: high}
+  R-POPIA-57: {cite: "POPIA s 57: processing subject to prior authorisation by the Regulator", url: *popia, confidence: high}
+  R-POPIA-69: {cite: "POPIA s 69: direct marketing by electronic communications", url: *popia, confidence: high}
+  R-POPIA-71: {cite: "POPIA s 71: automated decision making", url: *popia, confidence: high}
+  R-POPIA-72: {cite: "POPIA s 72: transfers of personal information outside South Africa", url: *popia, confidence: high}
+  R-POPIA-107: {cite: "POPIA ss 107 and 109: penalties (up to 10 years for some offences) and administrative fines (up to R10 million)", url: *popia, confidence: high}
+  R-POPIA-REG-4: {cite: "POPIA Regulations, reg 4 (as amended, in force 17 April 2025): Information Officer's additional duties, incl. compliance framework (4(1)(a)) and personal information impact assessment (4(1)(b))", url: *popia_regs, confidence: high}
+  R-IR-PORTAL: {cite: "Information Regulator: security compromises must be reported through the eServices portal since 1 April 2025 (media statement 7 April 2025; fact sheet 19 August 2025)", url: "https://inforegulator.org.za/2025/08/19/fact-sheet-handling-of-security-compromises/", confidence: high}
+  R-PAIA-51: {cite: "PAIA (Act 2 of 2000) s 51: manual of a private body (all private bodies since the exemption ended 31 Dec 2021)", url: "https://www.gov.za/sites/default/files/gcis_document/201409/a2-000.pdf", confidence: medium}
+  R-PEPUDA: {cite: "PEPUDA (Act 4 of 2000) ss 1, 6, 13: unfair discrimination, including indirect discrimination by a policy or practice (employment is under the Employment Equity Act, s 5(3))", url: "https://www.gov.za/sites/default/files/gcis_document/201409/a4-001.pdf", confidence: high}
+  R-SA-AI-POLICY: {cite: "South Africa has no AI-specific law; the Draft National AI Policy (March 2026) was withdrawn on 26 April 2026", url: "https://www.sanews.gov.za/south-africa/minister-announces-withdrawal-draft-ai-policy", confidence: high}
+
+  # GDPR (Regulation (EU) 2016/679), Official Journal text
+  R-GDPR-5:  {cite: "GDPR Art 5: principles (incl. data minimisation, storage limitation, accountability)", url: *gdpr, confidence: high}
+  R-GDPR-6:  {cite: "GDPR Art 6: lawfulness of processing (six bases)", url: *gdpr, confidence: high}
+  R-GDPR-9:  {cite: "GDPR Art 9: special categories of personal data, incl. health", url: *gdpr, confidence: high}
+  R-GDPR-22: {cite: "GDPR Art 22: automated individual decision-making", url: *gdpr, confidence: high}
+  R-GDPR-25: {cite: "GDPR Art 25: data protection by design and by default", url: *gdpr, confidence: high}
+  R-GDPR-28: {cite: "GDPR Art 28: processors (binding contract)", url: *gdpr, confidence: high}
+  R-GDPR-30: {cite: "GDPR Art 30: records of processing activities", url: *gdpr, confidence: high}
+  R-GDPR-32: {cite: "GDPR Art 32: security of processing", url: *gdpr, confidence: high}
+  R-GDPR-33: {cite: "GDPR Art 33: breach notification to the supervisory authority, without undue delay and where feasible within 72 hours", url: *gdpr, confidence: high}
+  R-GDPR-34: {cite: "GDPR Art 34: communication of a breach to data subjects when high risk", url: *gdpr, confidence: high}
+  R-GDPR-35: {cite: "GDPR Art 35: data protection impact assessment", url: *gdpr, confidence: high}
+  R-GDPR-44: {cite: "GDPR Arts 44-49: transfers outside the EEA (adequacy, standard contractual clauses, derogations)", url: *gdpr, confidence: high}
+  R-GDPR-83: {cite: "GDPR Art 83: fines up to EUR 10m/2% or EUR 20m/4% of worldwide turnover", url: *gdpr, confidence: high}
+
+  # HIPAA (45 CFR Part 164), eCFR current to 30 Nov 2026
+  R-HIPAA-308: {cite: "45 CFR 164.308: administrative safeguards (risk analysis, training, incident procedures, business associate contracts)", url: *hipaa, confidence: high}
+  R-HIPAA-312: {cite: "45 CFR 164.312: technical safeguards (access control, audit controls, integrity, authentication, transmission security)", url: *hipaa, confidence: high}
+  R-HIPAA-404: {cite: "45 CFR 164.404: notice to individuals, without unreasonable delay and within 60 calendar days of discovery", url: *hipaa, confidence: high}
+  R-HIPAA-406: {cite: "45 CFR 164.406: notice to the media for more than 500 residents of a State", url: *hipaa, confidence: high}
+  R-HIPAA-408: {cite: "45 CFR 164.408: notice to HHS (with individuals for 500+; annual log for fewer than 500)", url: *hipaa, confidence: high}
+  R-HIPAA-410: {cite: "45 CFR 164.410: business associate notifies the covered entity", url: *hipaa, confidence: high}
+  R-HIPAA-504: {cite: "45 CFR 164.502(e), 164.504(e): business associate contracts", url: *hipaa, confidence: high}
+  R-HIPAA-514: {cite: "45 CFR 164.514(b)(2): Safe Harbor de-identification (18 identifiers, plus no actual knowledge of re-identifiability)", url: *hipaa, confidence: high}
+
+  # PCI DSS v4.0.1 (June 2024): requirement numbers and titles only (copyrighted standard)
+  R-PCI-3:       {cite: "PCI DSS v4.0.1 Req 3: protect stored account data (3.2.1 minimise; 3.3.1 no sensitive authentication data after authorisation; 3.4.1 mask PAN when displayed; 3.5.1 PAN unreadable when stored)", url: *pci, confidence: high}
+  R-PCI-4.2:     {cite: "PCI DSS v4.0.1 4.2.1-4.2.2: protect PAN in transmission, incl. end-user messaging (chat, email)", url: *pci, confidence: high}
+  R-PCI-10:      {cite: "PCI DSS v4.0.1 Req 10: log and monitor all access (10.5.1: keep 12 months, 3 immediately available)", url: *pci, confidence: high}
+  R-PCI-12.10.1: {cite: "PCI DSS v4.0.1 12.10.1: incident response plan", url: *pci, confidence: high}
+  R-PCI-12.10.7: {cite: "PCI DSS v4.0.1 12.10.7: response procedures when PAN is found where it isn't expected (required since 31 March 2025)", url: *pci, confidence: high}
+  R-PCI-AI:      {cite: "PCI SSC 'Security Considerations for AI Systems' (Sept 2026) and AI guidance (Oct 2026): non-mandatory guidance", url: "https://blog.pcisecuritystandards.org/just-published-security-considerations-for-ai-systems", confidence: high}
+
+  # ISO/IEC 27001:2022 Annex A (titles checked against a secondary list; iso.org blocked automated access)
+  R-ISO-5.9:  {cite: "ISO/IEC 27001:2022 A.5.9: inventory of information and other associated assets", url: *iso27001, confidence: medium}
+  R-ISO-5.19: {cite: "ISO/IEC 27001:2022 A.5.19-5.23: supplier relationships and use of cloud services", url: *iso27001, confidence: medium}
+  R-ISO-5.24: {cite: "ISO/IEC 27001:2022 A.5.24-5.28: incident management (planning, assessment, response, learning, evidence)", url: *iso27001, confidence: medium}
+  R-ISO-5.34: {cite: "ISO/IEC 27001:2022 A.5.34: privacy and protection of PII", url: *iso27001, confidence: medium}
+  R-ISO-6.3:  {cite: "ISO/IEC 27001:2022 A.6.3: information security awareness, education and training", url: *iso27001, confidence: medium}
+  R-ISO-8.5:  {cite: "ISO/IEC 27001:2022 A.8.5: secure authentication", url: *iso27001, confidence: medium}
+  R-ISO-8.11: {cite: "ISO/IEC 27001:2022 A.8.11: data masking", url: *iso27001, confidence: medium}
+  R-ISO-8.12: {cite: "ISO/IEC 27001:2022 A.8.12: data leakage prevention", url: *iso27001, confidence: medium}
+  R-ISO-8.15: {cite: "ISO/IEC 27001:2022 A.8.15: logging", url: *iso27001, confidence: medium}
+  R-ISO-8.28: {cite: "ISO/IEC 27001:2022 A.8.28: secure coding", url: *iso27001, confidence: medium}
+  R-ISO-8.32: {cite: "ISO/IEC 27001:2022 A.8.32: change management", url: *iso27001, confidence: medium}
+  R-ISO-42001: {cite: "ISO/IEC 42001:2023: AI management system (certifiable; Annex A: 38 controls in 9 areas, incl. A.5 impact assessment, A.7 data, A.9 use of AI systems)", url: "https://www.iso.org/standard/81230.html", confidence: medium}
+
+  # SOC 2 (AICPA 2017 Trust Services Criteria, revised points of focus 2022): checked against secondary listings
+  R-SOC2-CC6.1: {cite: "SOC 2 CC6.1: logical access security", url: *soc2, confidence: medium}
+  R-SOC2-CC6.7: {cite: "SOC 2 CC6.7: restricting transmission, movement and removal of information", url: *soc2, confidence: medium}
+  R-SOC2-CC7.2: {cite: "SOC 2 CC7.2: monitoring for anomalies", url: *soc2, confidence: medium}
+  R-SOC2-CC7.3: {cite: "SOC 2 CC7.3-CC7.5: evaluating, responding to and recovering from security incidents", url: *soc2, confidence: medium}
+  R-SOC2-CC8.1: {cite: "SOC 2 CC8.1: change management", url: *soc2, confidence: medium}
+  R-SOC2-CC9.2: {cite: "SOC 2 CC9.2: vendor and business partner risk", url: *soc2, confidence: medium}
+  R-SOC2-C1:    {cite: "SOC 2 C1.1-C1.2: identifying and disposing of confidential information", url: *soc2, confidence: medium}
+  R-SOC2-NATURE: {cite: "SOC 2 is an attestation report by a licensed CPA firm (Type 1 design; Type 2 operating effectiveness over a period), not a certification", url: *soc2, confidence: medium}
+
+  # AI frameworks
+  R-NIST-RMF: {cite: "NIST AI 100-1, AI Risk Management Framework 1.0 (Jan 2023): Govern, Map, Measure, Manage", url: "https://www.nist.gov/itl/ai-risk-management-framework", confidence: high}
+  R-NIST-600-1: {cite: "NIST AI 600-1, Generative AI Profile (26 July 2024)", url: "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf", confidence: medium}
+  R-EU-AI-ACT: {cite: "EU AI Act, Regulation (EU) 2024/1689: prohibitions and AI literacy from 2 Feb 2025; GPAI from 2 Aug 2025; general application 2 Aug 2026; high-risk delayed by the AI Omnibus to 2 Dec 2027 (stand-alone) and 2 Aug 2028 (embedded); applies to non-EU providers and deployers whose output is used in the EU (Art 2)", url: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", confidence: high}
+  R-OWASP-LLM: {cite: "OWASP Top 10 for LLM Applications 2025 (LLM01 Prompt Injection; LLM02 Sensitive Information Disclosure; LLM06 Excessive Agency)", url: "https://genai.owasp.org/llm-top-10/", confidence: high}
