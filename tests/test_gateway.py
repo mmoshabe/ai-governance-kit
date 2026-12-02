@@ -80,6 +80,10 @@ def test_gateway_tokens_keep_the_real_key_off_staff_machines(client, monkeypatch
     assert post(client, "hi").status_code == 401  # the caller's "k" isn't a gateway token
     r = client.post("/v1/messages", headers={"x-api-key": "gw-123"}, json={"model": "m", "max_tokens": 5, "messages": [{"role": "user", "content": "hi"}]})
     assert r.status_code == 200 and SENT[-1]["headers"]["x-api-key"] == "real-key"
+    # Anthropic Python SDK 2.x sends the key as a bearer token instead of x-api-key
+    r = client.post("/v1/messages", headers={"authorization": "Bearer gw-123"}, json={"model": "m", "max_tokens": 5, "messages": [{"role": "user", "content": "hi"}]})
+    assert r.status_code == 200 and SENT[-1]["headers"]["x-api-key"] == "real-key"
+    assert client.post("/v1/messages", headers={"authorization": "Bearer wrong"}, json={"model": "m", "max_tokens": 5, "messages": [{"role": "user", "content": "hi"}]}).status_code == 401
 
 
 def test_scan_endpoint_for_no_code_tools(client):

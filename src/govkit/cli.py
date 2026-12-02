@@ -4,6 +4,7 @@
     govkit serve [--port 8787]                                 # run the gateway
     govkit verify-audit                                        # is the audit log intact?
     govkit controls                                            # run every control's tests, write evidence/controls-report.md
+    govkit estate-scan --github-owner <user>                   # read-only compliance checks of a real GitHub estate
 """
 
 from __future__ import annotations
@@ -70,6 +71,16 @@ def cmd_controls(a) -> int:
     return 1 if failed else 0
 
 
+def cmd_estate(a) -> int:
+    from .estate import report, scan_github
+
+    results = scan_github(a.github_owner)
+    path = report(results, Path(a.out))
+    counts = {s: sum(r.status == s for r in results) for s in ("pass", "fail", "unknown", "n/a")}
+    print(f"{len(results)} checks: {counts['pass']} pass, {counts['fail']} fail, {counts['unknown']} unknown, {counts['n/a']} n/a -> {path}")
+    return 1 if counts["fail"] else 0
+
+
 def cmd_serve(a) -> int:
     import uvicorn
 
@@ -86,10 +97,13 @@ def main() -> int:
     v = sub.add_parser("verify-audit")
     v.add_argument("--path")
     sub.add_parser("controls")
+    es = sub.add_parser("estate-scan", help="read-only compliance checks against real systems")
+    es.add_argument("--github-owner", required=True)
+    es.add_argument("--out", default=str(ROOT / "estate"))
     sv = sub.add_parser("serve")
     sv.add_argument("--port", type=int, default=8787)
     a = ap.parse_args()
-    return {"scan": cmd_scan, "verify-audit": cmd_verify, "controls": cmd_controls, "serve": cmd_serve}[a.cmd](a)
+    return {"scan": cmd_scan, "verify-audit": cmd_verify, "controls": cmd_controls, "serve": cmd_serve, "estate-scan": cmd_estate}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -16,7 +16,7 @@ Environment:
   UPSTREAM_BASE_URL     default https://api.anthropic.com
   ANTHROPIC_API_KEY     the real key, held only by the gateway (used when GOVKIT_CLIENT_TOKENS is set)
   GOVKIT_CLIENT_TOKENS  "app1:token1,app2:token2": staff and tools authenticate with their own token, never the API key.
-                        Unset = development mode: the caller's x-api-key is passed through.
+                        Unset = development mode: the caller's key (x-api-key or Authorization: Bearer) is passed through.
   GOVKIT_POLICY, GOVKIT_AUDIT   paths to policy.yaml and the audit log
 """
 
@@ -49,6 +49,15 @@ def policy() -> Policy:
 def client_tokens() -> dict[str, str]:
     raw = os.environ.get("GOVKIT_CLIENT_TOKENS", "").strip()
     return {tok: app_id for app_id, tok in (pair.split(":", 1) for pair in raw.split(",") if ":" in pair)} if raw else {}
+
+
+def caller_credential(request: Request) -> str:
+    """The caller's key: Anthropic clients send it as x-api-key, newer SDKs and routers as Authorization: Bearer."""
+    key = request.headers.get("x-api-key", "")
+    if not key:
+        scheme, _, token = request.headers.get("authorization", "").partition(" ")
+        key = token.strip() if scheme.lower() == "bearer" else ""
+    return key
 
 
 def error(status: int, kind: str, message: str) -> JSONResponse:
@@ -154,7 +163,7 @@ def scan(body: ScanIn, request: Request) -> dict:
 async def messages(request: Request):
     started, rid = time.perf_counter(), str(uuid.uuid4())
     tokens = client_tokens()
-    caller_key = request.headers.get("x-api-key", "")
+    caller_key = caller_credential(request)
     if tokens:
         app_id = tokens.get(caller_key)
         if not app_id:

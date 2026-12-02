@@ -52,6 +52,10 @@ These numbers come from the set used while building the detectors, so treat them
 
 [`controls.yaml`](controls.yaml) holds 14 controls: 8 automated (proven by tests) and 6 procedural (evidenced by the pack's documents). `govkit controls` re-runs the tests and writes [`evidence/controls-report.md`](evidence/controls-report.md) with the date and commit. [Annexure C](docs/annex-c-control-matrix.md) maps each control to the exact POPIA, GDPR, HIPAA, PCI DSS, ISO/IEC 27001 and SOC 2 provisions.
 
+## Checking a real estate
+
+`govkit estate-scan` applies the same idea to systems you already run: read-only checks of a GitHub account or organisation (branch protection, secret scanning and push protection, open secret and dependency alerts, least-privilege CI tokens, two-factor authentication), each mapped to ISO/IEC 27001 Annex A, SOC 2 and POPIA, written as dated JSON evidence and a Markdown report. It changes nothing. Its output describes real weaknesses, so it goes to a gitignored `estate/` folder: fix first, publish later.
+
 ## The training pack
 
 | # | Module | For |
@@ -82,6 +86,7 @@ uv run govkit scan "Email thandi@example.co.za about card 4111 1111 1111 1111"
 uv run govkit serve --port 8787                 # then ANTHROPIC_BASE_URL=http://localhost:8787
 uv run govkit controls                          # dated control evidence
 uv run govkit verify-audit
+uv run govkit estate-scan --github-owner <you>   # read-only checks of a real GitHub estate -> estate/ (gitignored)
 uv run python eval/detectors.py                 # detector precision and recall
 uv run python scripts/build_docs.py             # regenerate annexures, references, and Word files in dist/word/
 ```
