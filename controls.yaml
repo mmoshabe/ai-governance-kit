@@ -17,11 +17,13 @@ controls:
 
   - id: DP-02
     title: Identifiers are masked before AI processing
-    objective: SA ID numbers, emails, phone numbers and IBANs are replaced with tokens before a prompt leaves, and restored in the reply.
+    objective: SA ID numbers, other national IDs (US, UK, AU, CA, IN), emails, phone numbers and IBANs are replaced with tokens before a prompt leaves, and restored in the reply.
     implemented_by: gateway (policy.yaml mask actions, Vault)
     tests:
       - tests/test_detect.py::test_contact_details_iban_and_secrets
       - tests/test_detect.py::test_policy_masks_reversibly_and_blocks_protected_classes
+      - tests/test_detect.py::test_global_national_identifiers
+      - tests/test_detect.py::test_policy_masks_national_identifiers
       - tests/test_gateway.py::test_tool_results_and_system_prompt_are_scanned
       - tests/test_gateway.py::test_scan_endpoint_for_no_code_tools
     evidence: Control test report; detector evaluation (eval/results/detectors.md)

@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PROTECTED = {"card_number", "secret", "health"}  # classes whose default must stay "block" (checked by control tests)
 LABEL = {"card_number": "a payment card number (PCI DSS)", "secret": "an API key or credential",
          "health": "health information (POPIA special personal information)", "sa_id_number": "an SA ID number",
+         "national_id": "a national ID or tax number",
          "iban": "a bank account number (IBAN)", "email": "an email address", "phone": "a phone number"}
 
 

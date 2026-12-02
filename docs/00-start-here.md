@@ -18,6 +18,7 @@ It is not legal advice. Where it states what a law requires, the source is liste
 | **Everyone** (required, about 60 minutes) | 03 Data classification and safe AI use | 09 Scenarios 1-5, then the quiz |
 | **Builders** (developers, no-code builders, anyone connecting AI to systems) | 03, then 04 Rules for AI coding agents and no-code builders | Run the gateway locally (Annexure D); 09 Scenarios 6-10 |
 | **Managers and team leads** | 01 Foundations, 02 Which laws and standards apply | 05 Readiness checklist; sponsor one PIIA (06) |
+| **Anyone bidding for or serving clients abroad** (companies, NGOs, governments) | 10 Certification and compliance programmes, 11 Global compliance atlas | Run the five questions in 11 section 1 before every new client |
 | **Information Officer, deputies, compliance, security** | All modules | Own the PIIA (06), the incident playbook (07) and the post-incident report (08); run the tabletop exercise in 09 every 6 months |
 
 ## The modules
@@ -33,6 +34,8 @@ It is not legal advice. Where it states what a law requires, the source is liste
 | 07 | Incident response playbook: AI and no-code data leaks | First 60 minutes, containment, assessment, notification clocks per law, recovery |
 | 08 | Post-incident report template | A template, and a completed example |
 | 09 | Scenarios, exercises and answer keys | 12 realistic scenarios, a quiz, and a tabletop exercise script |
+| 10 | Certification and compliance programmes | SOC 2, ISO/IEC 27001, PCI DSS, HIPAA and GDPR: what each is, who decides, the route, and the systems you need |
+| 11 | Global compliance atlas | EU, UK, US, Australia, Canada, NZ, Singapore, India, Brazil, Japan, Nigeria, Kenya: privacy laws, breach deadlines, government supplier schemes, NGO work, AI rules |
 
 **Annexures:** A Glossary · B References (verified sources) · C Control matrix (every safeguard mapped to POPIA, GDPR, HIPAA, PCI DSS, ISO/IEC 27001, SOC 2) · D Gateway quick reference · E One-page rules card
 

@@ -10,6 +10,7 @@
 | Images, PDFs (can't be scanned) | **Block**, unless an approved use case allows it | Nothing passes unchecked by default |
 | Streaming requests | **Refused** | Replies couldn't be checked |
 | SA ID number, IBAN, email, phone | **Mask** with a token such as `[EMAIL_1]`, restored in the reply | The AI doesn't need the real value to do the task |
+| Other national IDs: US SSN, UK National Insurance number, Australian TFN, Canadian SIN, Indian Aadhaar | **Mask** (TFN, SIN and Aadhaar only when named nearby, because their checksums are weak) | Unique identifiers under every privacy law |
 | Card numbers or keys the AI writes itself | **Redacted** in the reply | Output is checked too |
 
 **Not detected:** personal names, street addresses, SA bank account numbers. Don't rely on the gateway for these: minimise what you send (module 03).

@@ -58,6 +58,8 @@ Use section 4. Decide, record the decision and the reasons, and notify within th
 
 ## 4. Who must be told, and how fast
 
+The table covers the laws that apply to Thusa. For clients and data in other countries (UK, US states, Australia, Canada, Singapore, Brazil, India, Nigeria, Kenya and others), use the deadlines in **module 11, section 2**, and start every applicable clock at once: some are 3 days, not 72 hours.
+
 | Law or agreement | When it applies | Who to tell | Deadline | Ref |
 |---|---|---|---|---|
 | **POPIA** | Reasonable grounds to believe personal information was accessed or acquired by an unauthorised person. There is no risk threshold | The Information Regulator, **and** the affected people (unless their identity can't be established) | As soon as reasonably possible after discovery, taking into account law-enforcement needs and the steps reasonably needed to establish the scope and restore the system. Record the reason for any delay | [R-POPIA-22] [R-IR-PORTAL] |

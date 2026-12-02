@@ -10,6 +10,7 @@ default_actions:
   secret: block         # credentials never belong in a prompt
   health: block         # POPIA s 26 special personal information; allowed only for an approved use case (below)
   sa_id_number: mask    # POPIA unique identifier
+  national_id: mask     # SSN, UK NINO, Australian TFN, Canadian SIN, Aadhaar: unique identifiers in every privacy law
   iban: mask
   email: mask
   phone: mask

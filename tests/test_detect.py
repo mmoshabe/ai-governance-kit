@@ -77,3 +77,30 @@ def test_part_numbers_and_reference_numbers_are_not_flagged():
     assert classes("Part number T39.6 for the printer") == []  # shaped like an ICD-10 code, but no medical context
     assert "health" in classes("ICD-10 T39.6 recorded on the claim")
     assert classes("Reference 900000000000008 for the transfer") == []  # passes Luhn but no card network starts with 9
+
+
+def test_global_national_identifiers():
+    assert classes("SSN 123-45-6789 on file") == ["national_id"]
+    assert classes("SSN 000-12-3456 and 666-12-3456") == []  # ranges that are never issued
+    assert classes("NI number AB 12 34 56 C") == ["national_id"]
+    assert classes("NI number QQ 12 34 56 C") == []  # the UK's published example: deliberately invalid, no NINO starts with Q
+    assert classes("TFN 123 456 782") == ["national_id"]  # passes the ATO mod-11 checksum
+    assert classes("TFN 123 456 789") == []  # fails it
+    assert classes("Order 123 456 782 shipped") == []  # same digits, no TFN named nearby
+    assert classes("SIN 046-454-286") == ["national_id"]  # Luhn-valid, named
+    assert classes("Aadhaar 2345 6789 0124") == ["national_id"]  # Verhoeff-valid, named
+    assert classes("Aadhaar 2345 6789 0123") == []  # Verhoeff fails
+
+
+def test_policy_masks_national_identifiers():
+    from govkit.policy import Policy, Vault, apply
+
+    text, ds = apply("Client SSN 123-45-6789", Policy.load(), Vault())
+    assert text == "Client SSN [NATIONAL_ID_1]" and [d.action for d in ds] == ["mask"]
+
+
+def test_twelve_digit_numbers_are_cards_only_in_maestros_range():
+    from govkit.detect import card_shaped
+
+    assert card_shaped("501800000009") and card_shaped("675900000009")  # Maestro ranges
+    assert not card_shaped("484347955276")  # a 12-digit booking reference starting 48

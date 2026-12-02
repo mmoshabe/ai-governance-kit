@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from govkit.detect import find, luhn_ok  # noqa: E402
+from govkit.detect import aadhaar_ok, find, luhn_ok, tfn_ok  # noqa: E402
 
 rnd = random.Random(42)
 NAMES = ["Thandi", "Sipho", "Lerato", "Johan", "Priya", "Anele", "Fatima", "Kagiso", "Nomsa", "Pieter"]
@@ -50,6 +50,29 @@ def phone() -> str:
     return rnd.choice([f"0{n}", f"0{n[:2]} {n[2:5]} {n[5:]}", f"+27 {n[:2]} {n[2:5]} {n[5:]}", f"+27{n}"])
 
 
+def until(check, make):
+    while True:
+        v = make()
+        if check(v):
+            return v
+
+
+def digits(n: int, first: str = "123456789") -> str:
+    return rnd.choice(first) + "".join(rnd.choice("0123456789") for _ in range(n - 1))
+
+
+def ssn() -> str:
+    return f"{rnd.randint(1, 665):03d}-{rnd.randint(1, 99):02d}-{rnd.randint(1, 9999):04d}"
+
+
+def nino() -> str:
+    return rnd.choice(["AB", "CE", "JK", "NH", "PR", "WT"]) + f" {rnd.randint(10, 99)} {rnd.randint(10, 99)} {rnd.randint(10, 99)} " + rnd.choice("ABCD")
+
+
+def spaced(d: str, size: int) -> str:
+    return " ".join(d[i:i + size] for i in range(0, len(d), size))
+
+
 IBANS = ["DE89 3704 0044 0532 0130 00", "GB29 NWBK 6016 1331 9268 19", "NL91 ABNA 0417 1643 00", "FR14 2004 1010 0505 0001 3M02 606"]
 
 
@@ -65,6 +88,14 @@ def positives() -> list[tuple[str, list[str]]]:
             (f"The EU clinic pays into {rnd.choice(IBANS)} monthly.", ["iban"]),
             (rnd.choice([f"{n} was diagnosed with hypertension last month.", f"Claim for {n}: chemotherapy session, ICD-10 C50.9.",
                          f"{n} is on insulin and needs a repeat prescription.", f"Notes: {n} has a history of depression."]), ["health"]),
+        ]
+    for _ in range(5):
+        out += [
+            (f"Employee SSN {ssn()} for payroll.", ["national_id"]),
+            (f"Her National Insurance number is {nino()}.", ["national_id"]),
+            (f"Contractor TFN {spaced(until(tfn_ok, lambda: digits(9)), 3)} for the ATO.", ["national_id"]),
+            (f"Canadian SIN {spaced(until(luhn_ok, lambda: digits(9)), 3)} on the T4.", ["national_id"]),
+            (f"Aadhaar {spaced(until(aadhaar_ok, lambda: digits(12, '23456789')), 4)} for the KYC check.", ["national_id"]),
         ]
     out += [("Use this key: sk-ant-api03-" + "".join(rnd.choice("abcdefghijklmnop0123456789") for _ in range(48)), ["secret"]),
             ("AWS access key AKIA" + "".join(rnd.choice("ABCDEFGHIJKLMNOPQRSTUVWXYZ234567") for _ in range(16)) + " in the script", ["secret"]),
@@ -84,6 +115,8 @@ def negatives() -> list[tuple[str, list[str]]]:
             (rnd.choice(["The project is in good health overall.", "We need to diagnose why the server crashed.",
                          "The marketing campaign was a shot in the arm.", "Please prescribe a fix for the login bug."]), []),
             (f"Reference {rnd.randint(10**11, 10**12 - 1)}000 for the bank transfer.", []),
+            (f"Ticket {spaced(until(tfn_ok, lambda: digits(9)), 3)} was escalated.", []),  # passes the TFN checksum, not named
+            (f"Booking ref {spaced(until(aadhaar_ok, lambda: digits(12, '23456789')), 4)} confirmed.", []),  # passes Verhoeff, not named
         ]
     return out
 
